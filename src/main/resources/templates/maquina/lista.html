@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Lista de Máquinas</title>
+</head>
+<body>
+
+<h2>Lista de Máquinas</h2>
+
+<a href="/maquinas/nuevo">Nueva Máquina</a>
+
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>Nombre</th>
+        <th>Tipo</th>
+        <th>Acciones</th>
+    </tr>
+
+    <tr th:each="m : ${maquinas}">
+        <td th:text="${m.id}"></td>
+        <td th:text="${m.nombre}"></td>
+        <td th:text="${m.tipo}"></td>
+
+        <td>
+            <a th:href="@{/maquinas/editar/{id}(id=${m.id})}">Editar</a>
+            <a th:href="@{/maquinas/eliminar/{id}(id=${m.id})}">Eliminar</a>
+        </td>
+    </tr>
+</table>
+
+<br>
+<a href="/">Inicio</a>
+
+</body>
+</html>

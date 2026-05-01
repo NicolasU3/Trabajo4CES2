@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Buscar Máquinas Asignadas</title>
+</head>
+<body>
+
+<h2>Buscar Máquinas Asignadas por Operador</h2>
+
+<form th:action="@{/maquinas-asignadas/buscar}" method="get">
+
+    <label>ID Operador:</label>
+    <input type="number" name="operadorId" required>
+
+    <br><br>
+
+    <button type="submit">Buscar</button>
+</form>
+
+<p th:if="${error}" th:text="${error}" style="color:red"></p>
+
+<br>
+
+<!-- ACCIONES -->
+<a href="/maquinas-asignadas">📋 Ver todas</a> |
+<a href="/maquinas-asignadas/nuevo">➕ Nueva asignación</a>
+
+</body>
+</html>

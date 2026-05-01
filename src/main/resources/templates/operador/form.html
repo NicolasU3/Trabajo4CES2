@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Formulario Operador</title>
+</head>
+<body>
+
+<h2>Formulario Operador</h2>
+
+<form th:action="@{/operadores}" method="post" th:object="${operador}">
+
+    <input type="hidden" th:field="*{id}"/>
+
+    <!-- NOMBRE -->
+    <label>Nombre Completo:</label>
+    <input type="text" th:field="*{nombreCompleto}" required>
+    <br><br>
+
+    <!-- FECHA -->
+    <label>Fecha Ingreso:</label>
+    <input type="date" th:field="*{fechaIngreso}" required>
+    <br><br>
+
+    <!-- ENUM TIPO MAQUINARIA -->
+    <label>Tipo de Maquinaria:</label>
+    <select th:field="*{tipoMaquinaria}" required>
+        <option value="">Seleccione</option>
+        <option value="CONSTRUCCION">Construcción</option>
+        <option value="AGRICOLA">Agrícola</option>
+        <option value="INDUSTRIAL">Industrial</option>
+        <option value="MINERA">Minera</option>
+        <option value="DESERVICIO">De Servicio</option>
+    </select>
+    <br><br>
+
+    <!-- ACTIVO -->
+    <label>Activo:</label>
+    <select th:field="*{activo}">
+        <option value="true">Sí</option>
+        <option value="false">No</option>
+    </select>
+    <br><br>
+
+    <button type="submit">Guardar</button>
+
+</form>
+
+<!-- MENSAJE DE ERROR -->
+<p th:if="${error}" th:text="${error}" style="color:red"></p>
+
+<br>
+
+<a href="/operadores">Volver a la lista</a>
+
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Formulario Tarea</title>
+</head>
+<body>
+
+<h2>Formulario Tarea</h2>
+
+<form th:action="@{/tareas}" method="post" th:object="${tarea}">
+
+    <!-- ID oculto para edición -->
+    <input type="hidden" th:field="*{id}" />
+
+    <!-- Operador -->
+    <label>Operador ID:</label>
+    <input type="number" th:field="*{operadorId}" required />
+    <br><br>
+
+    <!-- Código -->
+    <label>Código Tarea:</label>
+    <input type="text" th:field="*{codigoTarea}" required />
+    <br><br>
+
+    <!-- Descripción -->
+    <label>Descripción:</label>
+    <input type="text" th:field="*{descripcion}" required />
+    <br><br>
+
+    <!-- Estado (ENUM) -->
+    <label>Estado:</label>
+    <select th:field="*{estadoTarea}" required>
+        <option value="">Seleccione</option>
+        <option value="PENDIENTE">Pendiente</option>
+        <option value="EN_CURSO">En curso</option>
+        <option value="COMPLETADA">Completada</option>
+        <option value="CANCELADA">Cancelada</option>
+    </select>
+    <br><br>
+
+    <!-- Fecha -->
+    <label>Fecha Asignación:</label>
+    <input type="date" th:field="*{fechaAsignacion}" required />
+    <br><br>
+
+    <!-- Botón -->
+    <button type="submit">Guardar</button>
+
+</form>
+
+<!-- Mensaje de error -->
+<p th:if="${error}" th:text="${error}" style="color:red"></p>
+
+<br>
+
+<a href="/tareas">Volver a lista</a>
+
+</body>
+</html>

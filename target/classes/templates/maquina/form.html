@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Formulario Máquina</title>
+</head>
+<body>
+
+<h2>Registro de Máquina</h2>
+
+<form th:action="@{/maquinas}" method="post" th:object="${maquina}">
+
+    <input type="hidden" th:field="*{id}"/>
+
+    <label>Nombre:</label>
+    <input type="text" th:field="*{nombre}" required>
+    <br><br>
+
+    <label>Tipo de Maquinaria:</label>
+    <select th:field="*{tipo}" required>
+
+        <option value="">Seleccione</option>
+
+        <option th:each="t : ${tipos}"
+                th:value="${t}"
+                th:text="${#strings.toLowerCase(t.name())}">
+        </option>
+
+    </select>
+    <br><br>
+
+    <label>Estado:</label>
+    <select th:field="*{estado}" required>
+        <option value="">Seleccione</option>
+        <option value="OPERATIVA">Operativa</option>
+        <option value="EN_MANTENIMIENTO">En mantenimiento</option>
+        <option value="FUERA_SERVICIO">Fuera de servicio</option>
+    </select>
+    <br><br>
+
+    <label>Fecha Registro:</label>
+    <input type="date" th:field="*{fechaRegistro}" required>
+    <br><br>
+
+    <button type="submit">Guardar</button>
+</form>
+
+<!-- MENSAJE DE ERROR -->
+<p th:if="${error}" th:text="${error}" style="color:red"></p>
+
+<br>
+<a href="/maquinas">Volver</a>
+
+</body>
+</html>

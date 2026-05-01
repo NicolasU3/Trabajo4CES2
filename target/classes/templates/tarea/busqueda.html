@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Buscar Tareas</title>
+</head>
+<body>
+
+<h2>Buscar tareas por Operador</h2>
+
+<form th:action="@{/tareas/buscar}" method="get">
+
+    <label>ID Operador:</label>
+    <input type="number" name="operadorId" required>
+
+    <button type="submit">Buscar</button>
+</form>
+
+<p th:if="${error}" th:text="${error}" style="color:red"></p>
+
+<br>
+
+<a href="/tareas">Ver todas las tareas</a> |
+<a href="/tareas/nuevo">Nueva tarea</a>
+
+</body>
+</html>

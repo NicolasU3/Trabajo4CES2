@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<h2>Lista de Máquinas Asignadas</h2>
+
+<a href="/maquinas-asignadas/nuevo">Nueva asignación</a> |
+<a href="/maquinas-asignadas/busqueda">Buscar</a>
+
+<br><br>
+
+<p th:if="${error}" th:text="${error}" style="color:red"></p>
+
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>Operador ID</th>
+        <th>Máquina ID</th>
+        <th>Fecha</th>
+        <th>Prioridad</th>
+        <th>Acciones</th>
+    </tr>
+
+    <tr th:each="m : ${maquinas}">
+        <td th:text="${m.id}"></td>
+        <td th:text="${m.operadorId}"></td>
+        <td th:text="${m.maquinaId}"></td>
+        <td th:text="${m.fechaAsignacion}"></td>
+        <td th:text="${m.prioridadAsignacion}"></td>
+
+        <td>
+            <a th:href="@{'/maquinas-asignadas/editar/' + ${m.id}}">Editar</a> |
+            <a th:href="@{'/maquinas-asignadas/eliminar/' + ${m.id}}">Eliminar</a>
+        </td>
+    </tr>
+</table>
+
+</body>
+</html>

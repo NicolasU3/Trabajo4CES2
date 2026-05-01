@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Licencia</title>
+</head>
+<body>
+
+<h2>Registrar Licencia</h2>
+
+<form th:action="@{/licencias}" th:object="${licencia}" method="post">
+
+    <label>ID Operador:</label>
+    <input type="number" th:field="*{operadorId}" required/><br>
+
+    <label>Número:</label>
+    <input type="text" th:field="*{numeroLicencia}" required/><br>
+
+    <label>Fecha:</label>
+    <input type="date" th:field="*{fechaExpedicion}" required/><br>
+
+    <label>Estado:</label>
+    <select th:field="*{estadoLicencia}">
+        <option value="VIGENTE">Vigente</option>
+        <option value="CADUCADA">Caducada</option>
+        <option value="SUSPENDIDA">Suspendida</option>
+    </select><br>
+
+    <button type="submit">Guardar</button>
+
+</form>
+
+</body>
+</html>

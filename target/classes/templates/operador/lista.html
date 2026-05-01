@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Operadores</title>
+</head>
+<body>
+
+<h2>Lista de Operadores</h2>
+
+<a href="/operadores/nuevo">➕ Nuevo Operador</a> |
+<a href="/operadores/busqueda">🔎 Buscar por ID</a>
+
+<br><br>
+
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>Nombre</th>
+        <th>Fecha Ingreso</th>
+        <th>Tipo</th>
+        <th>Activo</th>
+        <th>Acciones</th>
+    </tr>
+
+    <tr th:each="op : ${operadores}">
+        <td th:text="${op.id}"></td>
+        <td th:text="${op.nombreCompleto}"></td>
+        <td th:text="${op.fechaIngreso}"></td>
+        <td th:text="${op.tipoMaquinaria}"></td>
+        <td th:text="${op.activo}"></td>
+        <td>
+            <a th:href="@{'/operadores/editar/' + ${op.id}}">✏️ Editar</a> |
+            <a th:href="@{'/operadores/eliminar/' + ${op.id}}"
+               onclick="return confirm('¿Eliminar este operador?')">
+                🗑️ Eliminar
+            </a>
+        </td>
+    </tr>
+</table>
+
+<br>
+
+<!-- PAGINACIÓN CORRECTA -->
+
+<a th:if="${currentPage > 0}"
+   th:href="@{/operadores(page=${currentPage - 1})}">
+    ⬅ Anterior
+</a>
+
+<a th:href="@{/operadores(page=${currentPage + 1})}">
+    Siguiente ➡
+</a>
+
+</body>
+</html>

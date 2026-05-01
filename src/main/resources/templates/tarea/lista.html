@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Tareas</title>
+</head>
+<body>
+
+<h2>Lista de Tareas</h2>
+
+<a href="/tareas/nuevo">Nueva Tarea</a>
+<br><br>
+
+<!-- Si viene filtro por operador -->
+<div th:if="${operadorId != null}">
+    <p>Mostrando tareas del operador ID: <b th:text="${operadorId}"></b></p>
+</div>
+
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>Operador</th>
+        <th>Código</th>
+        <th>Estado</th>
+        <th>Fecha</th>
+        <th>Acciones</th>
+    </tr>
+
+    <tr th:each="t : ${tareas}">
+        <td th:text="${t.id}"></td>
+        <td th:text="${t.operadorId}"></td>
+        <td th:text="${t.codigoTarea}"></td>
+        <td th:text="${t.estadoTarea}"></td>
+        <td th:text="${t.fechaAsignacion}"></td>
+        <td>
+            <a th:href="@{'/tareas/editar/' + ${t.id}}">Editar</a>
+            |
+            <a th:href="@{'/tareas/eliminar/' + ${t.id}}"
+               onclick="return confirm('¿Eliminar tarea?')">Eliminar</a>
+        </td>
+    </tr>
+</table>
+
+<br>
+<a href="/operadores">← Volver a Operadores</a>
+
+</body>
+</html>

@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<h2>Buscar Operador por ID</h2>
+
+<form action="/operadores/buscar" method="get">
+    ID: <input type="number" name="id" required>
+    <button type="submit">Buscar</button>
+</form>
+
+<p th:text="${error}" style="color:red"></p>
+
+<br>
+<a href="/operadores/buscarTodos">Ver todos</a> |
+<a href="/operadores">Volver</a>
+
+</body>
+</html>

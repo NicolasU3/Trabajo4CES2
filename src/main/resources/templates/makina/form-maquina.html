@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Asignar Máquina</title>
+</head>
+<body>
+
+<h2>Asignar Máquina a Operador</h2>
+
+<form th:action="@{/maquinas-asignadas}" method="post" th:object="${maquina}">
+
+    <input type="hidden" th:field="*{id}">
+
+    <label>Operador ID:</label>
+    <input type="number" th:field="*{operadorId}" required>
+    <br><br>
+
+    <label>Máquina ID:</label>
+    <input type="number" th:field="*{maquinaId}" required>
+    <br><br>
+
+    <label>Fecha Asignación:</label>
+    <input type="date" th:field="*{fechaAsignacion}" required>
+    <br><br>
+
+    <label>Prioridad:</label>
+    <input type="number" th:field="*{prioridadAsignacion}" min="1" required>
+    <br><br>
+
+    <button type="submit">Guardar</button>
+</form>
+
+<p th:if="${error}" th:text="${error}" style="color:red"></p>
+
+<br>
+
+<a href="/maquinas-asignadas">Volver a lista</a>
+
+</body>
+</html>
